@@ -34,6 +34,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 #pouvoirs button{flex:1;min-height:58px;border-radius:16px;background:var(--orange);pointer-events:auto;transition:transform .1s}
 #pouvoirs button+button{background:var(--jaune)}
 #pouvoirs .skq{background:none!important;color:var(--creme);text-decoration:underline;font-size:15px;min-height:44px}
+body.scene #pouvoirs [data-i]{display:none}
 #pouvoirs button:active{transform:scale(.95)}#pouvoirs button:disabled{opacity:.45}
 #soins{position:fixed;left:0;right:0;bottom:0;z-index:4;max-width:592px;margin:auto;padding:16px 16px max(16px,env(safe-area-inset-bottom));background:#ffe9c4;color:#2b100a;border-radius:22px 22px 0 0;max-height:66vh;overflow:auto}
 #soins[hidden]{display:none}#soins h2{font-size:18px;margin-bottom:10px}#soins .et{display:flex;align-items:center;gap:10px;font-size:14px;margin:8px 0}#soins .et i{flex:1;height:9px;border-radius:5px;background:#0002;overflow:hidden}#soins .et b{display:block;height:100%;background:#1d7a5f;transition:width .3s}#soins .et b.bas{background:#c9361f}
@@ -49,7 +50,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 #carte>*{width:100%;max-width:560px;margin-inline:auto}
 #carte h1{font-size:clamp(34px,10vw,50px)}
 #carte p{margin:14px auto;font-size:17px}
-#carte .lien{background:none!important;color:var(--creme);text-decoration:underline;font-size:16px!important;min-height:44px!important;margin-top:4px}
 #generique{position:fixed;inset:0;z-index:4;background:#120605c0;overflow:hidden;text-align:center;font:400 22px/1.5 Chango,sans-serif;pointer-events:none}#generique[hidden]{display:none}#generique div{position:absolute;left:12px;right:12px}
 #soins .calc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#soins .calc button{text-align:center;background:#3a2b28;padding:0;min-height:46px;font-size:19px}#soins .calc .eg{background:var(--orange);color:#2b0d05}#soins .afc{font:600 28px ui-monospace,monospace;text-align:right;background:#b9c9a4;color:#1c2414;border-radius:10px;padding:8px 14px;margin-bottom:8px;min-height:56px;overflow:hidden;white-space:nowrap}
 #soins .zone{position:relative;height:230px;border-radius:14px;background:#2b1512;overflow:hidden;touch-action:manipulation}#soins .zone button{position:absolute;left:0;top:0;width:52px;height:52px;min-height:0;padding:0;text-align:center;border-radius:12px;font-size:15px}
@@ -64,7 +64,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 <div id="bas"><div id="recit"></div><div id="pouvoirs"></div></div>
 <div id="soins" hidden></div>
 <div id="fondu"></div><div id="generique" hidden></div>
-<div id="carte"><h1 id="ct">Tu es les meubles</h1><p id="cp">Chargement du salon…</p><button id="cb" disabled>Un instant</button><button id="cs" class="lien">Choisir une scène</button></div>
+<div id="carte"><h1 id="ct">Tu es les meubles</h1><p id="cp">Chargement du salon…</p><button id="cb" disabled>Un instant</button></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="contenu.js"></script>
 <script src="meubles.js"></script>
@@ -469,7 +469,7 @@ const REAC=['Mais c\'est quoi cette maison de tarés ?!','Putain, encore ?!','J\
  for(const k in NOMS){const no=NOMS[k],bas=no[0].toLowerCase()+no.slice(1),pl=['murs','chiottes'].includes(k);POUV[k]=[...(POUV[k]||[]).map(p=>(p.id=k+p[0],p)),...[...(T0[k]||[]),...T0['*']].map(([b,n,re,x],i)=>{const c=x.split('+').length,p=[b,7+c*1.5+(i<(T0[k]||[]).length?2:0),()=>{joueFx(k,x);dit(re||pick(REAC));return n.replace(/\{O\}/g,no).replace(/\{o\}/g,bas).replace(/à le /g,'au ').replace(/de le /g,'du ').replace(/de les /g,'des ')}];p.id=k+b;return p})]}}
 let moi=null,froid=0,paire=[0,1];const fleche=mesh(new THREE.ConeGeometry(.09,.18,4),new THREE.MeshBasicMaterial({color:'#ffe9c4'}));fleche.rotation.x=PI;fleche.castShadow=false;fleche.visible=false;
 const melange=k=>{const l=POUV[k].map((_,i)=>i),a=tire('pv'+k,l);let b=tire('pv'+k,l);if(b===a)b=tire('pv'+k,l);paire=[a,b];$('pouvoirs').innerHTML=paire.map((n,i)=>`<button id="p${i}" data-i="${i}">${POUV[k][n][0]}</button>`).join('')};
-const devient=k=>{moi=k;son(240,.2,'sine',480);melange(k);if(froid>0)for(const b of $('pouvoirs').children)b.disabled=true;conte(`Tu es ${NOMS[k][0].toLowerCase()+NOMS[k].slice(1)}.${C[k]?' Glisse le doigt pour l\'attraper et le lancer.'.replace('l\'attraper et le',k==='lampe'||k==='plante'||k==='chaise'?'l\'attraper et la':'l\'attraper et le'):''}`)};
+const devient=k=>{if(occupe())return;moi=k;son(240,.2,'sine',480);melange(k);if(froid>0)for(const b of $('pouvoirs').children)b.disabled=true;conte(`Tu es ${NOMS[k][0].toLowerCase()+NOMS[k].slice(1)}.${C[k]?' Glisse le doigt pour l\'attraper et le lancer.'.replace('l\'attraper et le',k==='lampe'||k==='plante'||k==='chaise'?'l\'attraper et la':'l\'attraper et le'):''}`)};
 /* 1. l'objet agit  2. il tourne la tête  3. il comprend, sursaute et parle */
 const delai=(p,avant)=>INT.includes(lui.etat)&&lui.etat!==avant?.55:avant==='dort'?1.7:voit(p)?.75:1.25;
 const agit=i=>{if(froid>0||!jeu.on||!moi||occupe()){if(S&&!S.dep)conte('Chut, ça cause. Attends qu\'ils aient fini.');return}froid=1.5;for(const b of $('pouvoirs').children)b.disabled=true;const p=POUV[moi][paire[i]],base=p[3]?p[3]():p[1],q=pos(moi),avant=lui.etat,k=moi+':'+p.id,ph=(moi==='tapis'&&p[0]==='Avaler')||INT.includes(lui.etat)?0:1,obj=moi;retenu=[];const t=p[2](),mots=retenu;retenu=null;conte(t);plusTard(1.35,()=>{if(moi===obj&&jeu.on){melange(obj);if(froid>0)for(const b of $('pouvoirs').children)b.disabled=true}});const d=delai(q,avant)*(.85+R()*.35);if(avant!=='dort')plusTard(d*.45,()=>{lui.regard=q.clone();lui.regT=3});plusTard(d,()=>{if(!jeu.on)return;affole(k,base,q,ph,avant)});plusTard(d+.35,()=>jeu.on&&mots.length&&dit(mots[mots.length-1]))};
@@ -809,8 +809,6 @@ const joueSketch=(dt,T)=>{const s=jeu.sk;if(!s)return;for(const b of s.b.slice()
  if(s.att)return;s.t-=dt;if(s.t>0)return;let r;try{r=s.gen.next(s.val)}catch(e){console.error('scene',s.n,e);return finSketch()}s.val=undefined;if(r.done)return finSketch();demandeS(s,r.value)};
 $('soins').addEventListener('click',e=>{if(!jeu.sk)return;const b=e.target.closest('button');if(!b)return;if(b.dataset.q)return finSketch(0);if(b.dataset.k!==undefined)jeu.sk.clic?.(b.dataset.k)});
 $('pouvoirs').addEventListener('click',e=>{if(jeu.sk&&e.target.dataset.q)finSketch(0)});
-$('cs').onclick=()=>{$('carte').hidden=true;const p=$('soins');p.hidden=false;p.innerHTML=`<h2>${SKS.length} scènes improbables</h2><div class="lst">${SKS.map((k,i)=>`<button data-l="${i}">${k.t}${k.j?' (à jouer)':''}</button>`).join('')}</div>`;};
-$('soins').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;$('soins').hidden=true;if(jeu.fin)arrive();$('cb').onclick();lanceSketch(+b.dataset.l)});
 let av=0,T=0,tq=0,im=0;const FH={};for(const k in NEUF)FH[k]=NEUF[k].h+(C[k]?0:NEUF[k].g.position.y);
 const effets=dt=>{for(const k in E)E[k]=Math.max(0,E[k]-dt);const L=lui.g.position;
  yeux=lerp(yeux,E.yeux>0?1:0,dt*6);oeil=lerp(oeil,E.oeil>.4?1:0,dt*5);tq-=dt;
@@ -837,6 +835,7 @@ const boucle=now=>{requestAnimationFrame(boucle);const dt=Math.min(.05,(now-av)/
  if(E.film>0&&im%2===0){camT.position.set(-1.7,1.25,.2);camT.lookAt(lui.g.position.x,1.15,lui.g.position.z);ecran.visible=false;ren.setRenderTarget(rt);ren.render(sc,camT);ren.setRenderTarget(null);ecran.visible=true}
  ren.render(sc,cam);
  bulleT-=dt;const b=$('bulle');if(bulleT<=0)b.style.opacity=0;else{const h=qui.deco?.45:qui.etat==='assis'||qui.etat==='assisS'?1.5:['sol','chute','cache'].includes(qui.etat)?1:2*qui.g.scale.y,[x,y]=ecranDe(V(qui.g.position.x,Math.max(0,qui.g.position.y)+h,qui.g.position.z));b.style.transform=`translate(${clamp(x-b.offsetWidth/2,8,innerWidth-b.offsetWidth-8)}px,${clamp(y-b.offsetHeight-6,84,innerHeight-240)}px)`}
+ document.body.classList.toggle('scene',occupe());
  if(froid>0&&(froid-=dt)<=0)for(const x of $('pouvoirs').children)x.disabled=false};
 const depart=d=>{jeu.n=d?.v2|0;presente();requestAnimationFrame(boucle);GENS.forEach((v,i)=>setTimeout(()=>formes(v),500+i*500))};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({v2:jeu.n}));

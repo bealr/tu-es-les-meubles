@@ -19,7 +19,7 @@ Ouvre `index.html` dans un navigateur (connexion nécessaire pour charger Three.
 
 ### Les scènes improbables
 
-53 scènes tombent au hasard, dont 17 à jouer : calculette qui ment, robot en retard, maison qui penche, chèvre en réunion... Le bouton « Choisir une scène » de l'écran d'accueil permet de les lancer une par une.
+53 scènes tombent au hasard, dont 17 à jouer : calculette qui ment, robot en retard, maison qui penche, chèvre en réunion... Elles font partie des événements aléatoires : on ne choisit pas, on subit.
 
 ### Les pompiers
 
