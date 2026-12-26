@@ -17,6 +17,10 @@ Ouvre `index.html` dans un navigateur (connexion nécessaire pour charger Three.
 - Attends-toi à des événements improbables : canards, disco, extraterrestres
 - Reçois des visiteurs : Arthur et ses microcontrôleurs, le contrôle CE, le voisin, maman…
 
+### Les scènes improbables
+
+53 scènes tombent au hasard, dont 17 à jouer : calculette qui ment, robot en retard, maison qui penche, chèvre en réunion... Le bouton « Choisir une scène » de l'écran d'accueil permet de les lancer une par une.
+
 ### Les pompiers
 
 Une chute, un choc, un court-circuit, un sandwich de travers ou une brûlure, et les pompiers débarquent. C'est toi qui choisis les gestes. Les mauvais choix provoquent des complications à gérer, jusqu'au massage cardiaque en rythme. Quoi qu'il arrive, ils finissent par se casser.
@@ -31,4 +35,4 @@ Trois victimes, tous électroniciens : Bernard, Sylvain et Kévin. Ensuite ça r
 
 ## Technique
 
-`index.html` pour le jeu, `contenu.js` pour les cas et les dialogues, `meubles.js` pour les pouvoirs des objets (le format est expliqué en haut de chaque fichier), [Three.js](https://threejs.org) 0.160.0, sans étape de compilation. Les personnages sont sculptés par le code au chargement, sans modèle 3D externe.
+`index.html` pour le jeu, `contenu.js` pour les cas et les dialogues, `meubles.js` pour les pouvoirs des objets, `scenes.js` pour les scènes improbables (le format est expliqué en haut de chaque fichier), [Three.js](https://threejs.org) 0.160.0, sans étape de compilation. Les personnages sont sculptés par le code au chargement, sans modèle 3D externe.
