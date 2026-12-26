@@ -1,19 +1,18 @@
 # Tu es les meubles
 
-Un homme vit seul dans son salon des années 70. Il croit être seul. Toi, tu es la tapisserie, la chaise, la lampe, le tableau, le tapis, l'horloge et la porte.
-
-Prototype de jeu 3D pour téléphone : pas de défaite, pas de fin, ça empire.
+Un jeu 3D absurde pour téléphone. Tu es le décor d'un salon des années 70. Ta mission : rendre l'habitant complètement fou.
 
 ## Jouer
 
 Ouvre `index.html` dans un navigateur (connexion nécessaire pour charger Three.js et les polices).
 
-- Glisse pour regarder autour de toi
-- Touche le nom d'un objet pour l'incarner
-- Utilise ses deux pouvoirs avec les boutons du bas
+- Touche un élément du salon pour l'incarner, puis utilise ses deux pouvoirs
+- Glisse le doigt sur un meuble mobile pour l'attraper et le lancer
+- Change souvent d'objet pour enchaîner les combos
+- Cherche la phobie de chaque habitant : elle compte presque double
 
-Tes actions remplissent la peur, la tendresse ou le doute de l'habitant. Une jauge pleine fait basculer l'histoire et dérègle le salon.
+Trois victimes : Bernard, Sylvie et Kévin. Ensuite ça recommence, en plus résistant.
 
 ## Technique
 
-Un seul fichier HTML, [Three.js](https://threejs.org) 0.160.0, sans étape de compilation.
+Un seul fichier HTML, [Three.js](https://threejs.org) 0.160.0, sans étape de compilation. Les personnages sont sculptés par le code au chargement, sans modèle 3D externe.
