@@ -380,7 +380,8 @@ const ici=k=>PIECES[piece].o.includes(k);
 const pos=k=>k==='murs'?V(-2.2,1.6,-2.2):POS[k][0].position.clone().setY(POS[k][1]);
 const E={yeux:0,souffle:0,cligne:0,ldanse:0,tourne:0,langue:0,oeil:0,recule:0,treize:0,film:0,neige:0,ouvre:0,claque:0,vague:0,pousse:0,agite:0,suit:0,vole:0,coince:0,vide:0,circuit:0,frigo:0,disco:0,moust:0,mini:0,noir:0,seisme:0,gyro:0,flash:0,apes:0,ovni:0,poule:0,colis:0,canard:0,flaque:0,brout:0};
 const dist=k=>Math.hypot(lui.g.position.x-pos(k).x,lui.g.position.z-pos(k).z);
-const decor=p=>{piece=p;for(const o of SALON)o.visible=p==='salon';etabli.visible=p==='salon'||p==='garage';for(const k in NEUF)NEUF[k].g.visible=NEUF[k].pc===p;for(const d in DECO)DECO[d].forEach(g=>g.visible=d===p);solM.map=SOLS[p];solM.needsUpdate=true;murs.forEach(m=>{motif(m.tex.g);m.tex.needsUpdate=true});moi=null;$('pouvoirs').innerHTML=''};
+const decor=p=>{piece=p;for(const o of SALON)o.visible=p==='salon';etabli.visible=p==='salon'||p==='garage';for(const k in NEUF)NEUF[k].g.visible=NEUF[k].pc===p;for(const d in DECO)DECO[d].forEach(g=>g.visible=d===p);solM.map=SOLS[p];solM.needsUpdate=true;murs.forEach(m=>{motif(m.tex.g);m.tex.needsUpdate=true});moi=null;$('pouvoirs').innerHTML=jeu.sk?QUIT:''};
+const QUIT='<button data-q="1" class="skq">On s\'en branle, suivant</button>';
 const portrait=()=>{visage(texTab.g,170,lui.v);texTab.needsUpdate=true};
 const POUV={
  murs:[['Ouvrir les yeux',10,()=>{E.yeux=5;son(200,.6,'sine',500);dit(pick(['On… on me regarde ?','Pourquoi le mur a des CILS ?']));return'Soixante yeux s\'ouvrent dans la tapisserie. Et clignent.'}],
@@ -785,7 +786,7 @@ const APIS={THREE,V,M,mesh,box,cyl,sph,mou,sc,R,pick,clamp,lerp,PI,son,bruit,gau
  zoomSur:(f,z)=>{if(jeu.sk){jeu.sk.zoom=f;jeu.sk.zz=z}},regarde:v=>{if(jeu.sk)jeu.sk.face=v},
  ecran:(l,d)=>{const g=$('generique');g.hidden=false;g.innerHTML='<div></div>';const q=g.firstChild;l.forEach(t=>{const e=document.createElement('p');e.style.margin='0';e.textContent=t||'\u00a0';q.append(e)});APIS.boucle(d,s=>{const h=q.offsetHeight||900;q.style.top=innerHeight-(innerHeight+h)*s/d+'px'});APIS.fin(()=>g.hidden=true)}};
 const VX0={...VX},SKS=window.SCENES(APIS);
-const lanceSketch=k=>{const o=SKS.includes(k)?k:SKS[k];jeu.sc=null;const s=jeu.sk={o:[],a:[],b:[],f:[],t:0,n:o.t,att:null,face:0};lui.g.position.y=0;lui.g.visible=true;lui.lift=0;$('besoins').style.display='none';$('pouvoirs').innerHTML='<button data-q="1" class="skq">On s\'en branle, suivant</button>';moi=null;affiche(o.t);conte('');bulleT=0;
+const lanceSketch=k=>{const o=SKS.includes(k)?k:SKS[k];jeu.sc=null;const s=jeu.sk={o:[],a:[],b:[],f:[],t:0,n:o.t,att:null,face:0};lui.g.position.y=0;lui.g.visible=true;lui.lift=0;$('besoins').style.display='none';$('pouvoirs').innerHTML=QUIT;moi=null;affiche(o.t);conte('');bulleT=0;
  s.gen=(function*(){if(o.p&&piece!==o.p){changePiece(o.p);yield 1.7}etat('ecoute',999);yield .9;yield* o.f()})();return s};
 const finSketch=(bien=1)=>{const s=jeu.sk;if(!s)return;s.f.forEach(f=>f());s.a.forEach(a=>sc.remove(a.g));s.o.forEach(o=>o.removeFromParent());jeu.sk=null;sc.rotation.set(0,0,0);for(const k in EF)finFx(k);for(const a of accessoires.splice(0))a.o.removeFromParent();decor(piece);$('soins').hidden=true;decale=0;taille();$('besoins').style.display=$('bas').style.display='';$('generique').hidden=true;bulleT=0;E.gyro=E.disco=0;conte('');if(['ecoute','skva','trone','soude'].includes(lui.etat)){lui.g.position.y=0;etat('pause',.6)}jeu.ev=Math.max(jeu.ev,8);if(bien&&jeu.on)affole('evt:sk'+s.n,20,V(lui.g.position.x,1.5,lui.g.position.z),0)};
 const coupeSketch=()=>finSketch(0);
