@@ -13,6 +13,15 @@ Ouvre `index.html` dans un navigateur (connexion nécessaire pour charger Three.
 - Surprends-le quand il soude, mange, boit ou dort : ça compte plus
 - Sabote ses besoins (faim, soif, vessie, sommeil) : frigo vide, toilettes coincées
 - Attends-toi à des événements improbables : canards, disco, extraterrestres
+- Reçois des visiteurs : Arthur et ses microcontrôleurs, le contrôle CE, le voisin, maman…
+
+### Les pompiers
+
+Une chute, un choc, un court-circuit, un sandwich de travers ou une brûlure, et les pompiers débarquent. C'est toi qui choisis les gestes. Les mauvais choix provoquent des complications à gérer, jusqu'au massage cardiaque en rythme. Quoi qu'il arrive, ils finissent par se casser.
+
+C'est une parodie : le jeu ne remplace pas une formation aux premiers secours.
+
+### Les victimes
 
 Trois victimes, tous électroniciens : Bernard, Sylvie et Kévin. Ensuite ça recommence, en plus résistant.
 
