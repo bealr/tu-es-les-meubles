@@ -1,6 +1,6 @@
 # Tu es les meubles
 
-Un jeu 3D absurde pour téléphone. Tu es le décor d'un salon des années 70. Ta mission : rendre fou l'électronicien qui y vit.
+Un jeu 3D absurde pour téléphone. Tu es le décor d'une maison des années 70 : salon, cuisine, salle de bain, chambre et garage. Ta mission : rendre fou l'électronicien qui y vit.
 
 **Attention : langage très grossier et humour absurde.**
 
@@ -8,7 +8,7 @@ Un jeu 3D absurde pour téléphone. Tu es le décor d'un salon des années 70. T
 
 Ouvre `index.html` dans un navigateur (connexion nécessaire pour charger Three.js et les polices).
 
-- Touche un élément du salon pour l'incarner, puis utilise ses deux pouvoirs
+- Touche un élément du salon pour l'incarner, puis utilise un de ses deux pouvoirs (ils changent après chaque usage, plus de 30 par objet)
 - Glisse le doigt sur un meuble mobile pour l'attraper et le lancer
 - Change souvent d'objet pour enchaîner les combos
 - Cherche la phobie de chaque habitant : elle compte presque double
@@ -31,4 +31,4 @@ Trois victimes, tous électroniciens : Bernard, Sylvain et Kévin. Ensuite ça r
 
 ## Technique
 
-`index.html` pour le jeu, `contenu.js` pour les cas et les dialogues (le format est expliqué en haut du fichier), [Three.js](https://threejs.org) 0.160.0, sans étape de compilation. Les personnages sont sculptés par le code au chargement, sans modèle 3D externe.
+`index.html` pour le jeu, `contenu.js` pour les cas et les dialogues, `meubles.js` pour les pouvoirs des objets (le format est expliqué en haut de chaque fichier), [Three.js](https://threejs.org) 0.160.0, sans étape de compilation. Les personnages sont sculptés par le code au chargement, sans modèle 3D externe.
