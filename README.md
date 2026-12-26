@@ -2,6 +2,8 @@
 
 Un jeu 3D absurde pour téléphone. Tu es le décor d'un salon des années 70. Ta mission : rendre fou l'électronicien qui y vit.
 
+**Attention : langage très grossier et humour absurde.**
+
 ## Jouer
 
 Ouvre `index.html` dans un navigateur (connexion nécessaire pour charger Three.js et les polices).
@@ -19,12 +21,14 @@ Ouvre `index.html` dans un navigateur (connexion nécessaire pour charger Three.
 
 Une chute, un choc, un court-circuit, un sandwich de travers ou une brûlure, et les pompiers débarquent. C'est toi qui choisis les gestes. Les mauvais choix provoquent des complications à gérer, jusqu'au massage cardiaque en rythme. Quoi qu'il arrive, ils finissent par se casser.
 
+Il y a 36 interventions possibles, avec des discussions entre meubles dont tu choisis les répliques.
+
 C'est une parodie : le jeu ne remplace pas une formation aux premiers secours.
 
 ### Les victimes
 
-Trois victimes, tous électroniciens : Bernard, Sylvie et Kévin. Ensuite ça recommence, en plus résistant.
+Trois victimes, tous électroniciens : Bernard, Sylvain et Kévin. Ensuite ça recommence, en plus résistant.
 
 ## Technique
 
-Un seul fichier HTML, [Three.js](https://threejs.org) 0.160.0, sans étape de compilation. Les personnages sont sculptés par le code au chargement, sans modèle 3D externe.
+`index.html` pour le jeu, `contenu.js` pour les cas et les dialogues (le format est expliqué en haut du fichier), [Three.js](https://threejs.org) 0.160.0, sans étape de compilation. Les personnages sont sculptés par le code au chargement, sans modèle 3D externe.
