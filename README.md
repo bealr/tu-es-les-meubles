@@ -21,7 +21,7 @@ Ouvre `index.html` dans un navigateur (connexion nécessaire pour charger Three.
 
 Une chute, un choc, un court-circuit, un sandwich de travers ou une brûlure, et les pompiers débarquent. C'est toi qui choisis les gestes. Les mauvais choix provoquent des complications à gérer, jusqu'au massage cardiaque en rythme. Quoi qu'il arrive, ils finissent par se casser.
 
-Il y a 36 interventions possibles, avec des discussions entre meubles dont tu choisis les répliques.
+Il y a 37 interventions possibles, avec des discussions entre meubles dont tu choisis les répliques, et la pose étape par étape de 10 matériels (collier, attelles, matelas à dépression...).
 
 C'est une parodie : le jeu ne remplace pas une formation aux premiers secours.
 

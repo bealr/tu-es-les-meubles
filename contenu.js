@@ -1,6 +1,6 @@
 /* Tout le texte du jeu qui peut grandir : cas d'intervention et dialogues.
 
-CAS       # id | position (sol ou debout) | cause | titre | annonce des pompiers
+CAS       # id | position (sol, debout ou assis) | cause | titre | annonce des pompiers
           ? question
           + bon geste => explication
           - erreur => explication
@@ -455,6 +455,134 @@ window.CAS=`
 + Avis médical, toujours, après une noyade => Ça peut se dégrader des heures après.
 - On remballe => Non : les poumons peuvent se remplir plus tard.
 ! Noter sa nage => Brasse coulée. Surtout coulée.
+
+# cervicales | assis | meuble | Cervicales contre fauteuil | Pompiers ! On nous dit « il est dans le fauteuil et il ne tourne plus la tête ».
+? Le fauteuil l'a secoué comme un prunier. {Il} est assis, mal au cou, des fourmis dans les mains.
++ Se placer derrière et tenir la tête dans l'axe => On ne lâche plus cette tête avant la fin. Même si ça gratte.
+- Lui demander de faire « non » de la tête => {Il} a fait « non ». Le cou a fait « crac ». ~MA NUQUE, ABRUTI !~
+! Incliner le dossier pour qu'{il} se détende => Le fauteuil adore. Les vertèbres, moins. ~ARRÊTE ÇA, BORDEL !~
+? Il faut {le} sortir de là sans tordre le dos.
++ Collier, puis attelle cervico-thoracique, à trois => Tête, cou et tronc bougent ensemble, ou pas du tout.
+- Chacun un bras et on tire => On n'arrache pas une dent, là ! ~LÂCHEZ-MOI, TAS DE CONS !~ >pdc
+! Emporter le fauteuil avec => 48 kilos sans la victime. Le chef a dit non. Le fauteuil est déçu.
+? {Il} est sorti, sanglé comme un saucisson.
++ Sur le matelas à dépression, et on retire l'attelle avant de le durcir => Elle peut gêner la respiration : elle ne reste pas pour le transport.
+- On laisse l'attelle, c'est joli => Joli, mais ça comprime. Elle s'enlève avant de durcir le matelas.
+! Le mettre au rayon charcuterie => 12 euros le kilo. On a refusé du monde.
+`;
+
+/* ===== Mise en place du matériel =====
+   # id | titre
+   1 étape dans le bon ordre => ce qui se passe
+   ! bêtise => réponse */
+window.POSES=`
+# collier | Collier cervical
+1 Tenir la tête bien droite, sans lâcher => Le chef se cale à la tête, deux mains, dans l'axe. Il ne lâche plus.
+1 Dégager le cou et régler la taille => Menton-sternum : c'est cette distance qui donne la bonne hauteur.
+1 Glisser la partie arrière sous la nuque => Ça passe derrière, tout doucement, sans soulever la tête.
+1 Placer l'avant, menton bien calé => Appui sur le menton et sur le sternum.
+1 Fermer les sangles => Scratch. Le plus beau bruit du monde.
+1 Vérifier que ça respire et que c'est bien ajusté => Trop serré, c'est pire que rien. Et on garde la tête quand même.
+! Mettre le collier à l'envers => Le menton est dans la nuque. {Il} ressemble à une lampe.
+! Lui faire tourner la tête pour tester => C'est EXACTEMENT ce qu'on veut éviter, bougre d'âne.
+! L'attacher au radiateur => C'est un collier, pas une laisse.
+
+# act | Attelle cervico-thoracique
+1 Tenir la tête, collier déjà en place => Pas d'attelle sans collier. Et le chef garde la tête.
+1 Tester la force et la sensibilité des mains et des pieds => On note, pour comparer après.
+1 Décoller doucement du dossier et regarder le dos => Tête, cou, tronc : d'un seul bloc.
+1 Glisser l'attelle entre le dos et le dossier => La partie tête en premier, sans toucher les bras du chef.
+1 La centrer et passer les volets sous les bras => Bien au contact des aisselles.
+1 Sangles du thorax : milieu, bas, puis haut => Dans cet ordre. Pas au pif.
+1 Sangles des cuisses, puis serrer l'ensemble => On passe dessous, on ajuste, on évite de couper la circulation. Et les couilles.
+1 Coussin, bandes de tête, front et menton => Les doigts du chef se déplacent, la tête non.
+1 Retester mains et pieds => Si ça a changé, le médecin veut le savoir.
+! Serrer jusqu'à ce que les yeux sortent => {Il} respirait. C'était bien, quand {il} respirait. ~HHHHHK !~
+! La mettre par-dessus le fauteuil => Le fauteuil est parfaitement immobilisé. Bravo.
+! La porter soi-même, pour le style => Ça te va bien. Rends-la.
+
+# mid | Matelas à dépression
+1 L'étaler, robinet ouvert, billes bien réparties => Un matelas plein de billes. Non, pas pour jouer.
+1 Le durcir un peu et relever les bords => Juste assez pour travailler proprement.
+1 Soulever à plusieurs, d'un bloc, et déposer dessus => « À mon commandement… LEVEZ ! » Une seule voix, la même hauteur.
+1 Laisser rentrer l'air et mouler autour du corps => Bien contre la tête sur les côtés, jamais sur le sommet du crâne.
+1 Ajuster les sangles => Ça tient le matelas, ça n'écrase pas le bide.
+1 Aspirer l'air jusqu'à ce que ce soit dur, fermer le robinet => FFFFFFFF. C'est devenu du béton. Du béton confortable.
+1 Desserrer le collier et vérifier la respiration => Le matelas fait le boulot, maintenant.
+! Sauter dessus pour voir => BOING. {Il} a rebondi. C'est une première nationale. ~JE SUIS PAS UN TRAMPOLINE !~
+! Le percer avec un tournevis => Des billes partout. On en retrouvera en 2050.
+! S'y allonger à sa place => C'est vrai qu'on y est bien. Bouge de là.
+
+# attelle | Attelle à dépression
+1 Tenir la jambe au-dessus et en dessous => À deux, et on ne relâche pas avant la fin.
+1 Préparer l'attelle : billes réparties, valve ouverte => Souple comme une limace.
+1 Soulever à peine et glisser l'attelle dessous => Quelques centimètres, pas un grand écart.
+1 Rabattre en gouttière et fermer les bandes => La blessure et les articulations voisines sont prises dedans.
+1 Aspirer l'air, fermer la valve => Dur comme du bois. On peut lâcher.
+1 Vérifier le pied : couleur, chaleur, sensibilité => Bleu, froid ou endormi : c'est trop serré.
+! La poser sur l'autre jambe => La mauvaise jambe va très bien, merci pour elle.
+! Lui demander de gonfler en soufflant dedans => On ASPIRE, bordel. On aspire.
+! Mettre du scotch double face => {Il} est collé au parquet. Le parquet aussi est surpris.
+
+# pelvis | Ceinture pelvienne
+1 Rapprocher les jambes, bien dans l'axe => Allongé, tranquille, sans tirer comme un sourd.
+1 Soulever un peu et glisser la ceinture sous les fesses => Au niveau des hanches, pas du nombril. Plus bas, chef.
+1 Ramener les deux bouts et laisser 15 centimètres => Il faut la place pour le système de serrage.
+1 Fixer le système de serrage => Scratch à gauche, scratch à droite.
+1 Tirer progressivement, sans à-coup => Une main tire, l'autre s'appuie sur la hanche.
+1 Bloquer le tout et ne plus y toucher => Elle reste jusqu'à l'hôpital.
+! La mettre autour du ventre => Ça lui fait une taille de guêpe. Le bassin, lui, s'en tape.
+! Tirer d'un coup, comme une tondeuse => {Il} n'a pas démarré. ~MON CUUUUL !~
+! Accrocher un trousseau de clés => Très gardien d'immeuble. Et complètement con.
+
+# echarpe | Écharpe
+1 Faire soutenir l'avant-bras, coude plié => {Il} tient son bras, personne ne tire dessus.
+1 Passer une pointe entre le bras et le torse => Elle remonte sur l'épaule du côté blessé.
+1 Rabattre l'autre pointe par-dessus l'avant-bras => Elle file vers l'autre épaule.
+1 Nouer sur le côté du cou => La main un poil plus haute que le coude.
+1 Fermer au niveau du coude => Le bras ne fait plus la valise.
+! Faire un nœud papillon => Très chic. Le bras pend toujours.
+! Nouer autour du cou et serrer => On immobilise un BRAS. Pas une carrière. ~Kkkkk !~
+! L'agiter en criant « olé » => La chaise a chargé.
+
+# compressif | Pansement compressif
+1 Garder la main appuyée pendant qu'on prépare => Le passage doit être rapide : le sang n'attend pas.
+1 Poser le paquet de compresses sur la plaie => Propre, épais, et pile dessus.
+1 Enrouler la bande bien serré, en couvrant tout => Assez serré pour que ça ne reparte pas.
+1 Vérifier que ça ne coule plus, et couvrir la victime => Quelqu'un qui saigne se refroidit très vite.
+! Un joli ruban et une étiquette « fragile » => Livré, mais vide.
+! Retirer la main pour admirer => Fontaine. Très belle fontaine. ~REMETS TA MAIN !~
+! Un collier de serrage de plombier => Diamètre 40. Ça fuit encore au joint.
+
+# garrot | Garrot
+1 Choisir l'endroit : au-dessus de la plaie, jamais sur le coude => Quelques centimètres entre la plaie et le haut du bras.
+1 Passer la sangle et tirer à fond => Plaquée contre le bras avant de tourner quoi que ce soit.
+1 Tourner la barre jusqu'à ce que ça s'arrête => Ça fait un mal de chien, et c'est normal. ~PUTAIN DE BARRE DE MERDE !~
+1 Bloquer la barre => Si elle se dévisse, on recommence tout.
+1 Noter l'heure et le laisser bien visible => On ne le recouvre pas, on ne le desserre pas sans médecin.
+! Autour du cou => Le saignement s'arrête. Le reste aussi. NON.
+! Le desserrer toutes les cinq minutes => Ça, c'était dans le vieux manuel de papi. On n'y touche plus.
+! Avec un câble réseau => Catégorie 6. Il a du débit, le sang.
+
+# oxygene | Masque à oxygène
+1 Virer le fer à souder et tout ce qui chauffe => Oxygène et flamme, ça fait un feu d'artifice. Un vrai.
+1 Ouvrir la bouteille et brancher le masque => Pschiiit. C'est le bruit normal, cette fois.
+1 Régler le débit et laisser gonfler le ballon => Le ballon doit être plein avant de mettre le masque.
+1 Poser le masque sur le nez et la bouche => Élastique derrière la tête, bien étanche.
+1 Surveiller la saturation et adapter => On donne ce qu'il faut, pas plus.
+! En prendre une bouffée d'abord => Ça va, le chef ? Il voit des couleurs.
+! Mettre le masque sur les yeux => {Il} voit flou, mais {il} voit oxygéné.
+! Remplacer par de l'hélium => « Je respire toujours pas », dit {n}, avec une voix de canard.
+
+# dae | Défibrillateur
+1 L'allumer et écouter => « Appuyez fermement. » Enfin quelqu'un de clair dans cette pièce.
+1 Dégager la poitrine, sécher, raser si besoin => Des électrodes sur un pull, ça ne sert à rien.
+1 Coller les électrodes comme sur le dessin => Une sous la clavicule, une sur le côté. Le dessin est bien fait.
+1 Personne ne touche pendant l'analyse => « ÉCARTEZ-VOUS. » Même toi. SURTOUT toi.
+1 Choc si demandé, puis on masse aussitôt => BOUM. Et on n'attend pas les instructions pour reprendre.
+! Frotter les palettes comme à la télé => Y a pas de palettes, Hollywood.
+! Mettre une électrode sur le frigo => Le frigo a fait « bip ». Il est vivant.
+! Tenir la main de la victime pendant le choc => Maintenant, vous êtes deux à faire la danse. ~BZZZT !~
 `;
 
 /* ===== Dialogues pendant une intervention ===== */
